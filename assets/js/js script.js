@@ -43,16 +43,39 @@ const sfx = {
   }
 };
 
-// ==================== STATE ====================
+// ==================== STATE & PERSISTENCE ====================
+const STORAGE_KEY = 'telepremio_state_v1';
 const state = {
   nome: '', celular: '', idade: '', provincia: '',
   currentScreen: 'cadastro',
   attempt: 1, guess: '', drawnNumber: null,
   paymentMethod: 'emola',
   premioPhone: '', premioProvince: '',
-  vslActivated: false, vslUnlocked: false, dataConfirmed: false,
+  vslActivated: false, vslUnlocked: false, vslRemaining: 132, dataConfirmed: false,
   drawingInterval: null, drawingTimeout: null, vslCountdown: null,
 };
+
+function saveState() {
+  try {
+    const data = {
+      nome: state.nome,
+      celular: state.celular,
+      idade: state.idade,
+      provincia: state.provincia,
+      currentScreen: state.currentScreen === 'drawing' ? 'sorteio-input' : state.currentScreen,
+      attempt: state.attempt,
+      guess: state.guess,
+      drawnNumber: state.drawnNumber,
+      paymentMethod: state.paymentMethod,
+      premioPhone: state.premioPhone,
+      premioProvince: state.premioProvince,
+      vslUnlocked: state.vslUnlocked,
+      vslRemaining: state.vslRemaining,
+      dataConfirmed: state.dataConfirmed,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
 
 // ==================== STEP ICONS ====================
 const checkSVG = `<svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -89,7 +112,7 @@ function renderSteps() {
 
 // ==================== SCREEN MANAGEMENT ====================
 const ALL_SCREENS = ['cadastro','intro','sorteio-input','drawing','win','loss','dados-premio','premio'];
-function showScreen(id) {
+function showScreen(id, shouldScroll = true) {
   ALL_SCREENS.forEach(s => {
     const el = document.getElementById('screen-' + s);
     if (el) el.classList.remove('active');
@@ -99,9 +122,10 @@ function showScreen(id) {
   const footer = document.getElementById('main-footer');
   if (footer) footer.style.display = id === 'premio' ? 'none' : '';
   state.currentScreen = id;
+  saveState();
   renderSteps();
   if (id === 'premio') startVslCountdown();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 window.goTo = showScreen;
 
@@ -249,12 +273,18 @@ window.onDadosContinue = function() {
 
 // ==================== VSL ====================
 function startVslCountdown() {
-  if (state.vslCountdown || state.vslUnlocked) return;
-  let remaining = 132;
+  if (state.vslUnlocked) {
+    unlockActivation();
+    return;
+  }
+  if (state.vslCountdown) return;
+  let remaining = typeof state.vslRemaining === 'number' && state.vslRemaining > 0 ? state.vslRemaining : 132;
   const timerEl = document.getElementById('unlock-timer');
   if (timerEl) timerEl.textContent = `Liberação em ${remaining}s`;
   state.vslCountdown = setInterval(() => {
     remaining--;
+    state.vslRemaining = remaining;
+    saveState();
     if (remaining <= 0) {
       clearInterval(state.vslCountdown);
       state.vslCountdown = null;
@@ -268,20 +298,15 @@ window.activateVideo = function() {
   if (state.vslActivated) return;
   state.vslActivated = true;
   sfx.click();
-  document.getElementById('vsl-overlay').classList.add('hidden');
-  document.getElementById('btn-activate-sound').classList.add('hidden');
-  const iframe = document.getElementById('vsl-player');
-  if (iframe) {
-    iframe.src = 'https://player.vimeo.com/video/1200776266?autoplay=1&muted=0&playsinline=1&controls=0&keyboard=0&title=0&byline=0&portrait=0&responsive=1';
-  }
   startVslCountdown();
 };
 function unlockActivation() {
   state.vslUnlocked = true;
+  saveState();
   document.getElementById('unlock-pending').classList.add('hidden');
   document.getElementById('activation-form').classList.remove('hidden');
-  if (state.nome)        document.getElementById('vsl-nome').value  = state.nome;
-  if (state.premioPhone) document.getElementById('vsl-phone').value = state.premioPhone;
+  if (state.nome && !document.getElementById('vsl-nome').value) document.getElementById('vsl-nome').value = state.nome;
+  if (state.premioPhone && !document.getElementById('vsl-phone').value) document.getElementById('vsl-phone').value = state.premioPhone;
   onVslInput();
 }
 window.selectMethod = function(method) {
@@ -316,18 +341,82 @@ window.onConfirmarDados = function() {
     <li><b>Província atual:</b> ${province}</li>`;
   document.getElementById('activation-form').classList.add('hidden');
   document.getElementById('confirmed-box').classList.remove('hidden');
+  state.dataConfirmed = true;
+  saveState();
   sfx.celebrate();
 };
 window.editarDados = function() {
+  state.dataConfirmed = false;
+  saveState();
   document.getElementById('confirmed-box').classList.add('hidden');
   document.getElementById('activation-form').classList.remove('hidden');
 };
 
+function restoreState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    Object.assign(state, saved);
+
+    if (state.nome)      document.getElementById('inp-nome').value = state.nome;
+    if (state.celular)   document.getElementById('inp-celular').value = state.celular;
+    if (state.idade)     document.getElementById('inp-idade').value = state.idade;
+    if (state.provincia) document.getElementById('sel-provincia').value = state.provincia;
+    document.getElementById('btn-cadastro').disabled = !validateCadastro();
+
+    if (state.guess) {
+      document.getElementById('inp-numero').value = state.guess;
+      onNumeroInput();
+    }
+
+    if (state.premioPhone)    document.getElementById('inp-numero-premio').value = state.premioPhone;
+    if (state.premioProvince) document.getElementById('sel-provincia-premio').value = state.premioProvince;
+    onDadosInput();
+
+    if (state.currentScreen === 'win') {
+      document.getElementById('win-drawn').textContent = state.drawnNumber ?? '-';
+      document.getElementById('win-guess').textContent = state.guess || '-';
+    } else if (state.currentScreen === 'loss') {
+      document.getElementById('loss-drawn').textContent = state.drawnNumber ?? '-';
+      document.getElementById('loss-guess').textContent = state.guess || '-';
+      const rem = 3 - state.attempt;
+      document.getElementById('loss-remaining').textContent = `${rem} tentativa${rem === 1 ? '' : 's'} restante${rem === 1 ? '' : 's'}`;
+    }
+
+    if (state.paymentMethod) selectMethod(state.paymentMethod);
+
+    if (state.currentScreen && state.currentScreen !== 'cadastro') {
+      showScreen(state.currentScreen, false);
+    }
+
+    if (state.currentScreen === 'premio' && state.dataConfirmed) {
+      document.getElementById('vsl-nome').value = state.nome || '';
+      document.getElementById('vsl-phone').value = state.premioPhone || '';
+      const rawPhone = (state.premioPhone || '').replace(/\D/g, '');
+      const phone = rawPhone.startsWith('258') ? rawPhone : '258' + rawPhone;
+      const method = state.paymentMethod || 'emola';
+      const province = state.premioProvince || state.provincia || '';
+      const msg = `Eu sou ${state.nome}! 🎉\n\nVenho confirmar o meu pagamento da taxa de ativação para receber o meu prêmio Toyota Ractis e o valor de 25.000 MT.\n\nMétodo: ${method === 'emola' ? 'E-Mola' : 'M-Pesa'}\n\nNúmero: ${phone}\n\nProvíncia atual: ${province}\n\nQuero concluir o pagamento da taxa de 250 MT agora.`;
+      document.getElementById('wa-link').href = `https://wa.me/258867223694?text=${encodeURIComponent(msg)}`;
+      document.getElementById('confirmed-list').innerHTML = `
+        <li><b>Nome:</b> ${state.nome}</li>
+        <li><b>Método:</b> ${method === 'emola' ? 'E-Mola' : 'M-Pesa'}</li>
+        <li><b>Número:</b> ${phone}</li>
+        <li><b>Província atual:</b> ${province}</li>`;
+      document.getElementById('unlock-pending').classList.add('hidden');
+      document.getElementById('activation-form').classList.add('hidden');
+      document.getElementById('confirmed-box').classList.remove('hidden');
+    }
+  } catch (e) {}
+}
+
 // ==================== INIT ====================
 document.addEventListener('DOMContentLoaded', () => {
-  renderSteps();
-  updateAttemptsUI();
   setupCadastroListeners();
   setupDadosListeners();
   setupVslListeners();
+  restoreState();
+  renderSteps();
+  updateAttemptsUI();
 });
