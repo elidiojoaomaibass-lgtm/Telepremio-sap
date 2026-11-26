@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tele Prêmio — Ganhe um Toyota Ractis + 25.000 MT</title>
+  <meta name="description" content="Participe do sorteio Tele Prêmio e concorra a uma viatura Toyota Ractis e 25.000 MT adicionais." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-contacts">
+      <span class="contact-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+        (+258) 206 062 90
+      </span>
+      <span class="contact-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        suporte@telepremio.co.mz
+      </span>
+    </div>
+    <div class="prize-pill">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>
+      <div class="text-right">
+        <div class="prize-pill-label">Prêmio principal</div>
+        <div class="prize-pill-value">Toyota Ractis + 25.000 MT</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <div class="brand-logo">TELE<br>PRÊMIO</div>
+      <div>
+        <div class="brand-name">TELE PRÊMIO</div>
+        <div class="brand-tagline">Sorteios oficiais de Moçambique</div>
+      </div>
+    </div>
+    <div class="partner-box">
+      <div class="text-right">
+        <div class="partner-label">Parceria</div>
+        <div class="partner-name">TV SUCESSO</div>
+      </div>
+      <div class="partner-icon">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></svg>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== STEPS BAR ===== -->
+<div class="steps-bar">
+  <div class="steps-inner">
+    <div class="steps-track" id="steps-track"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<main>
+  <div class="main-content">
+
+    <!-- ── SCREEN: CADASTRO ── -->
+    <div class="screen active" id="screen-cadastro">
+      <div class="card">
+        <h1 class="section-title">Cadastro no Sorteio</h1>
+        <div class="space-y-5">
+          <div>
+            <label class="field-label">
+              <span class="field-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              Nome Completo
+            </label>
+            <input class="input" id="inp-nome" type="text" placeholder="Digite seu nome completo" />
+          </div>
+          <div>
+            <label class="field-label">
+              <span class="field-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+              Número de Celular
+            </label>
+            <input class="input" id="inp-celular" type="tel" placeholder="Ex: 84 123 4567" />
+          </div>
+          <div>
+            <label class="field-label">
+              <span class="field-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
+              Idade
+            </label>
+            <input class="input" id="inp-idade" type="number" min="18" max="99" placeholder="Sua idade" />
+          </div>
+          <div>
+            <label class="field-label">
+              <span class="field-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+              Província
+            </label>
+            <select class="input" id="sel-provincia">
+              <option value="">Selecione uma província</option>
+              <option>Maputo</option><option>Matola</option><option>Gaza</option>
+              <option>Inhambane</option><option>Sofala</option><option>Manica</option>
+              <option>Tete</option><option>Zambézia</option><option>Nampula</option>
+              <option>Cabo Delgado</option><option>Niassa</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btn-cadastro" disabled onclick="onCadastroSubmit()">Confirmar Cadastro</button>
+          <p class="text-center text-sm" style="color:rgba(13,27,42,.7)">
+            Já se cadastrou? <a href="#" class="font-bold" style="text-decoration:underline">Ver prêmios</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: INTRO ── -->
+    <div class="screen" id="screen-intro">
+      <div class="intro-wrap">
+        <header class="text-center">
+          <h1 style="font-size:1.5rem;font-weight:800;display:inline-flex;align-items:center;gap:.5rem">
+            <svg width="24" height="24" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+            PRÊMIO DE HOJE
+            <svg width="24" height="24" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+          </h1>
+          <p style="color:rgba(13,27,42,.7);margin-top:4px">Participe agora e concorra ao prêmio do dia!</p>
+        </header>
+
+        <div class="prize-image-box">
+          <img src="assets/img/toyota-ractis-cartaz.jpeg"
+               alt="Toyota Ractis — prêmio principal"
+               onerror="this.style.height='220px';this.style.background='#f1ece3'" />
+          <div class="prize-body">
+            <svg width="36" height="36" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>
+            <p style="color:rgba(13,27,42,.7);margin-top:12px">Prêmio principal</p>
+            <div class="prize-name">Toyota Ractis</div>
+            <p class="prize-extra">+ 25.000 MT de prêmio adicional</p>
+          </div>
+          <div class="prize-verified">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Viatura + valor adicional
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" onclick="goTo('sorteio-input')">🎲 JOGAR PARA GANHAR O TOYOTA RACTIS</button>
+
+        <div class="card">
+          <div class="flex items-center gap-2 font-bold mb-3">
+            <svg width="20" height="20" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>
+            Últimos Ganhadores
+          </div>
+          <ul class="winners-list">
+            <li class="winner-item"><div class="winner-left"><svg width="20" height="20" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><div class="winner-name">Maria S.</div><div class="winner-meta">Maputo • 15/01/2026</div></div></div><div class="text-right"><div class="winner-val">50.000 MT</div><div class="winner-paid">Pago ✓</div></div></li>
+            <li class="winner-item"><div class="winner-left"><svg width="20" height="20" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><div class="winner-name">João M.</div><div class="winner-meta">Gaza • 14/01/2026</div></div></div><div class="text-right"><div class="winner-val">15.000 MT</div><div class="winner-paid">Pago ✓</div></div></li>
+            <li class="winner-item"><div class="winner-left"><svg width="20" height="20" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><div class="winner-name">Ana C.</div><div class="winner-meta">Sofala • 13/01/2026</div></div></div><div class="text-right"><div class="winner-val">75.000 MT</div><div class="winner-paid">Pago ✓</div></div></li>
+            <li class="winner-item"><div class="winner-left"><svg width="20" height="20" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><div class="winner-name">Pedro R.</div><div class="winner-meta">Nampula • 12/01/2026</div></div></div><div class="text-right"><div class="winner-val">30.000 MT</div><div class="winner-paid">Pago ✓</div></div></li>
+          </ul>
+          <p class="text-center text-sm mt-4" style="color:rgba(13,27,42,.6)">+2.847 ganhadores este mês</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: SORTEIO INPUT ── -->
+    <div class="screen" id="screen-sorteio-input">
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <header class="text-center">
+          <h1 style="font-size:1.5rem;font-weight:800">🎯 Sorteio da Sorte</h1>
+          <p style="color:rgba(13,27,42,.7);margin-top:4px">Escolha um número de 1 a 1000 para concorrer</p>
+        </header>
+
+        <div class="alert-box">
+          <span class="alert-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+          <div>
+            <div class="font-bold" id="attempts-label">Você tem apenas 3 tentativas!</div>
+            <div>Tentativas restantes: <span id="attempts-count" style="color:var(--gold-fg);font-weight:700">3</span></div>
+          </div>
+        </div>
+
+        <div class="prize-mini">
+          <div style="display:inline-flex;align-items:center;gap:.5rem;font-weight:700">
+            <svg width="16" height="16" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
+            PRÊMIO EM JOGO
+            <svg width="16" height="16" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
+          </div>
+          <div class="prize-mini-title">Toyota Ractis</div>
+          <div style="margin-top:4px;font-weight:700;color:var(--green)">+ 25.000 MT adicionais</div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-2 font-bold mb-3">
+            <svg width="20" height="20" fill="none" stroke="#c9922a" stroke-width="2" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>
+            Número da Sorte (1 – 1000)
+          </div>
+          <input class="input" id="inp-numero" type="number" min="1" max="1000" placeholder="Digite seu número"
+                 style="text-align:center;font-size:1.125rem" oninput="onNumeroInput()" />
+          <p class="text-center text-sm mt-2" style="color:rgba(13,27,42,.6)" id="attempt-label-mini">Tentativa 1 de 3</p>
+          <button class="btn btn-primary mt-4" id="btn-sortear" disabled onclick="onSortear()">🎲 Sortear Agora</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: DRAWING ── -->
+    <div class="screen" id="screen-drawing">
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <header class="text-center">
+          <h1 style="font-size:1.5rem;font-weight:800">🎯 Sorteio da Sorte</h1>
+          <p style="color:rgba(13,27,42,.7);margin-top:4px">O número vencedor está sendo apurado!</p>
+        </header>
+        <div class="drawing-box">
+          <div class="text-center">
+            <div style="font-weight:800;letter-spacing:.05em">🎲 SORTEANDO...</div>
+            <div style="opacity:.7;font-size:.875rem;margin-top:4px">O número vencedor está sendo sorteado!</div>
+          </div>
+          <div class="spin-display">
+            <div class="spin-number" id="spin-display">---</div>
+          </div>
+          <div class="draw-meta">
+            <div>
+              <div class="draw-meta-label">Seu número</div>
+              <div class="draw-meta-val" id="draw-your-num">-</div>
+            </div>
+            <div class="draw-divider">
+              <div class="draw-meta-label">Tentativa</div>
+              <div class="draw-meta-val" id="draw-attempt">1/3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: WIN ── -->
+    <div class="screen" id="screen-win">
+      <div class="win-box">
+        <div class="win-icon">
+          <svg width="32" height="32" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>
+        </div>
+        <div class="text-center mt-2" style="font-size:1.875rem">🎉🎊🎉</div>
+        <h2 class="win-title text-center mt-2">PARABÉNS!</h2>
+        <p class="text-center mt-1" style="opacity:.9">Você acertou o número da sorte!</p>
+        <div class="win-prize-image">
+          <img src="assets/img/toyota-ractis-ganho.jpeg"
+               alt="Toyota Ractis ganho" onerror="this.style.height='140px';this.style.background='rgba(255,255,255,.2)'" />
+          <div class="win-prize-info">
+            <div class="win-prize-label">Você acaba de ganhar</div>
+            <div class="win-prize-name">Toyota Ractis</div>
+            <div class="win-prize-extra">+ 25.000 MT de prêmio adicional</div>
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box"><div class="result-label">Número Sorteado</div><div class="result-val" id="win-drawn">-</div></div>
+          <div class="result-box"><div class="result-label">Seu Número</div><div class="result-val" id="win-guess">-</div></div>
+        </div>
+        <button class="btn btn-white-green mt-6" onclick="goTo('dados-premio')">🚘 CONFIRMAR MEUS PRÊMIOS</button>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: LOSS ── -->
+    <div class="screen" id="screen-loss">
+      <div class="loss-box">
+        <div class="loss-icon-wrap">
+          <svg width="56" height="56" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" style="opacity:.9"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+        </div>
+        <h2 class="text-center mt-3" style="font-size:1.5rem;font-weight:800">Essa foi por pouco! 😔</h2>
+        <p class="text-center mt-1" style="opacity:.9">Você esteve muito perto — tente novamente, a sorte já vem!</p>
+        <div class="result-grid">
+          <div class="result-box"><div class="result-label">Número Sorteado</div><div class="result-val" id="loss-drawn">-</div></div>
+          <div class="result-box"><div class="result-label">Seu Número</div><div class="result-val" id="loss-guess">-</div></div>
+        </div>
+        <p class="text-center mt-4" style="opacity:.9;font-weight:600" id="loss-remaining">3 tentativas restantes</p>
+        <button class="btn btn-white-red mt-5" onclick="onRetry()">🔄 Tentar Novamente</button>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: DADOS PREMIO ── -->
+    <div class="screen" id="screen-dados-premio">
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <header class="text-center">
+          <div style="height:56px;width:56px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin:0 auto">
+            <svg width="32" height="32" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h1 style="margin-top:.75rem;font-size:1.5rem;font-weight:800">Dados para receber o prêmio</h1>
+          <p style="margin-top:4px;color:rgba(13,27,42,.7)">Informe onde deseja receber os 25.000 MT adicionais.</p>
+        </header>
+        <div class="card">
+          <div class="space-y-4">
+            <div>
+              <label class="field-label">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                Número para receber o valor
+              </label>
+              <div class="phone-input-wrap">
+                <span class="phone-prefix">+258</span>
+                <input id="inp-numero-premio" type="tel" placeholder="87 718 7305" oninput="onDadosInput()" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                Província atual
+              </label>
+              <select class="input" id="sel-provincia-premio" onchange="onDadosInput()">
+                <option value="">Selecione a sua província</option>
+                <option>Maputo</option><option>Matola</option><option>Gaza</option>
+                <option>Inhambane</option><option>Sofala</option><option>Manica</option>
+                <option>Tete</option><option>Zambézia</option><option>Nampula</option>
+                <option>Cabo Delgado</option><option>Niassa</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btn-continuar" disabled onclick="onDadosContinue()">
+              CONTINUAR
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: PREMIO (VSL) ── -->
+    <div class="screen" id="screen-premio">
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+
+        <div class="vsl-header">
+          <div class="brand">
+            <div class="brand-logo" style="height:40px;width:40px;font-size:.5625rem">TELE<br>PRÊMIO</div>
+            <div class="brand-name">TELE PRÊMIO</div>
+          </div>
+          <div class="live-badge">
+            <span class="live-dot animate-pulse"></span> AO VIVO
+          </div>
+        </div>
+
+        <h1 class="text-center" style="font-size:1.125rem;font-weight:800;line-height:1.4">
+          ASSISTA ATÉ AO FINAL PARA SABER COMO RECEBER O SEU
+          <span style="color:var(--green)">TOYOTA RACTIS + 25.000 MT</span>
+        </h1>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:1.5rem;font-size:.875rem">
+          <span style="display:inline-flex;align-items:center;gap:.5rem;color:var(--red);font-weight:700">
+            <span style="height:8px;width:8px;border-radius:50%;background:var(--red)" class="animate-pulse"></span>
+            AO VIVO • EM DIRETO
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:.5rem;color:rgba(13,27,42,.7)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+            1865 a assistir
+          </span>
+        </div>
+
+        <div class="video-wrap">
+          <iframe id="vsl-player"
+            src="https://player.vimeo.com/video/1200776266?autoplay=1&muted=1&playsinline=1&controls=0&keyboard=0&title=0&byline=0&portrait=0&responsive=1"
+            allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+          </iframe>
+          <div class="video-live-tag"><span class="live-dot animate-pulse"></span> AO VIVO</div>
+          <div class="video-overlay" id="vsl-overlay" onclick="activateVideo()">
+            <div class="text-center">
+              <div class="play-btn">
+                <svg width="40" height="40" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+              </div>
+              <div style="margin-top:12px;font-weight:800;letter-spacing:.05em">TOQUE PARA ATIVAR O SOM</div>
+              <div style="font-size:.75rem;opacity:.8">e iniciar o vídeo</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-green" id="btn-activate-sound" onclick="activateVideo()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+          ATIVAR SOM E INICIAR O VÍDEO
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+        </button>
+
+        <!-- Unlock pending -->
+        <div class="unlock-pending" id="unlock-pending">
+          <div class="spinner"></div>
+          <div class="font-bold mt-3" style="font-size:1rem">Assista o vídeo até o fim para liberar a ativação</div>
+          <div class="text-sm mt-1" style="color:rgba(13,27,42,.65)" id="unlock-timer">Liberação em 132s</div>
+        </div>
+
+        <!-- Activation form -->
+        <div class="card hidden" id="activation-form">
+          <div class="text-center">
+            <div style="height:56px;width:56px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin:0 auto">
+              <svg width="28" height="28" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>
+            </div>
+            <h2 style="font-size:1.125rem;font-weight:800;margin-top:.75rem">Confirme os seus dados</h2>
+            <p class="text-sm mt-1" style="color:rgba(13,27,42,.7)">Para receber o Toyota Ractis e os 25.000 MT adicionais</p>
+          </div>
+          <div class="space-y-4 mt-5">
+            <div>
+              <label class="field-label">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Nome completo
+              </label>
+              <input class="input" id="vsl-nome" type="text" placeholder="Seu nome completo" oninput="onVslInput()" />
+            </div>
+            <div>
+              <label class="field-label">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                Método de recebimento
+              </label>
+              <div class="payment-grid">
+                <button class="payment-btn" id="btn-mpesa" onclick="selectMethod('mpesa')">
+                  <div class="payment-carrier">Vodacom</div>
+                  <div class="payment-name">M-Pesa</div>
+                </button>
+                <button class="payment-btn selected" id="btn-emola" onclick="selectMethod('emola')">
+                  <div class="payment-carrier">Movitel</div>
+                  <div class="payment-name">E-Mola</div>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" id="vsl-method-label">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                Número E-Mola
+              </label>
+              <div class="phone-input-wrap">
+                <span class="phone-prefix">+258</span>
+                <input id="vsl-phone" type="tel" placeholder="87 718 7305" oninput="onVslInput()" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btn-confirmar-dados" disabled onclick="onConfirmarDados()">
+              CONFIRMAR DADOS
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmed + WhatsApp -->
+        <div class="card hidden" id="confirmed-box">
+          <div class="text-center">
+            <svg width="40" height="40" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <h2 style="font-size:1.125rem;font-weight:800;margin-top:.5rem">Dados confirmados</h2>
+            <ul class="confirmed-data" id="confirmed-list"></ul>
+            <a href="#" id="wa-link" target="_blank" class="wa-btn">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              CONVERSE COM TELE PRÊMIO NO WHATSAPP
+            </a>
+            <p class="text-xs mt-3" style="color:rgba(13,27,42,.6)">Fale com a colaboradora Vitória Zacarias para concluir a ativação.</p>
+            <button class="btn-link mt-3" onclick="editarDados()">Corrigir dados</button>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <span class="info-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+          <div><b>Importante:</b> O envio do prêmio está sujeito a confirmação final da ativação.</div>
+        </div>
+
+        <!-- Comments -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="display:inline-flex;align-items:center;gap:.5rem;font-weight:700">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              Comentários de quem já recebeu
+            </div>
+            <span class="text-sm" style="color:rgba(13,27,42,.6)">10 comentários</span>
+          </div>
+          <ul class="space-y-3 mt-4" style="list-style:none">
+            <li class="comment-item"><div class="comment-avatar"><img src="assets/img/avatars/anabela.jpg" alt="Anabela Macuácua" /></div><div style="flex:1"><div class="comment-bubble"><div class="comment-author">Anabela Macuácua <svg width="14" height="14" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="comment-text">Recebi os 25.000 MT no meu M-Pesa em 4 minutos. Obrigada Tele Prêmio! 🙏💰</p></div><div class="comment-meta"><span>Maputo · há 2 min</span><span class="comment-likes"><span>👍 142</span><span>❤ 47</span></span></div></div></li>
+            <li class="comment-item"><div class="comment-avatar"><img src="assets/img/avatars/helder.jpg" alt="Hélder Tembe" /></div><div style="flex:1"><div class="comment-bubble"><div class="comment-author">Hélder Tembe <svg width="14" height="14" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="comment-text">No início pensei que era falso, mas é REAL mesmo! Já está no meu E-Mola 🎉</p></div><div class="comment-meta"><span>Matola · há 5 min</span><span class="comment-likes"><span>👍 98</span><span>❤ 33</span></span></div></div></li>
+            <li class="comment-item"><div class="comment-avatar"><img src="assets/img/avatars/cidalia.jpg" alt="Cidália Nhantumbo" /></div><div style="flex:1"><div class="comment-bubble"><div class="comment-author">Cidália Nhantumbo <svg width="14" height="14" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="comment-text">Paguei a verificação e em 5 min caiu o dinheiro. Deus abençoe! ❤</p></div><div class="comment-meta"><span>Beira · há 8 min</span><span class="comment-likes"><span>👍 211</span><span>❤ 70</span></span></div></div></li>
+            <li class="comment-item"><div class="comment-avatar"><img src="assets/img/avatars/julio.jpg" alt="Júlio Cossa" /></div><div style="flex:1"><div class="comment-bubble"><div class="comment-author">Júlio Cossa <svg width="14" height="14" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="comment-text">Melhor coisa que me aconteceu este mês. 25 mil meticais limpos!</p></div><div class="comment-meta"><span>Nampula · há 12 min</span><span class="comment-likes"><span>👍 76</span><span>❤ 25</span></span></div></div></li>
+            <li class="comment-item"><div class="comment-avatar"><img src="assets/img/avatars/sandra.jpg" alt="Sandra Fumo" /></div><div style="flex:1"><div class="comment-bubble"><div class="comment-author">Sandra Fumo <svg width="14" height="14" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="comment-text">Estou a chorar de felicidade. Vou pagar as dívidas todas 🥹</p></div><div class="comment-meta"><span>Tete · há 17 min</span><span class="comment-likes"><span>👍 304</span><span>❤ 101</span></span></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="main-footer">
+  <div class="footer-partner-banner">
+    <div class="footer-partner-box">
+      <div class="footer-logo-sm">TELE<br>PRÊMIO</div>
+      <div>
+        <div class="footer-partner-name">PARCERIA OFICIAL 2026</div>
+        <div class="footer-partner-sub">Tele Prêmio × TV Sucesso</div>
+      </div>
+      <div style="background:var(--gold);color:var(--gold-fg);border-radius:4px;height:32px;width:32px;display:grid;place-items:center">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></svg>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.1)">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-section-title">Suporte</div>
+        <div class="footer-contact-item"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(+258) 206 062 90</div>
+        <div class="footer-contact-item"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>suporte@telepremio.co.mz</div>
+      </div>
+      <div>
+        <div class="footer-section-title">Segurança</div>
+        <div class="footer-security-item"><svg width="16" height="16" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Sorteios Licenciados</div>
+        <div class="footer-security-item"><svg width="16" height="16" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Certificado SSL</div>
+      </div>
+      <div>
+        <div class="footer-section-title">Sobre Nós</div>
+        <p style="opacity:.9;font-size:.875rem">Plataforma oficial de sorteios em Moçambique em parceria com <span style="color:var(--gold);font-weight:600">TV SUCESSO</span>.</p>
+      </div>
+    </div>
+    <div class="footer-copyright">© 2026 TELE PRÊMIO. Jogue com responsabilidade.</div>
+  </div>
+</footer>
+
+<!-- ===== LOADING OVERLAY ===== -->
+<div class="loading-overlay hidden" id="loading-overlay">
+  <div class="loading-card">
+    <div class="loading-spinner-wrap"><div class="loading-spinner"></div></div>
+    <h3 class="loading-title" id="loading-title">Processando...</h3>
+    <p class="loading-sub" id="loading-sub">Aguarde um momento</p>
+    <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar" style="width:0%"></div></div>
+    <div class="loading-pct" id="loading-pct">0%</div>
+  </div>
+</div>
+
+<script src="assets/js/js script.js"></script>
+</body>
+</html>
