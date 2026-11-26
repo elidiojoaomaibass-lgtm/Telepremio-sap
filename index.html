@@ -345,14 +345,19 @@
 
         <div class="video-wrap" style="aspect-ratio:auto;">
           <vturb-smartplayer id="vid-6b085afffce408bc4f68c942" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 55.55555555555556% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-          <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/b84a3569-ff0c-4d02-84fd-238d1b43388e/players/6b085afffce408bc4f68c942/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
         </div>
+
+        <button class="btn btn-green" id="btn-toggle-sound" onclick="toggleVideoSound()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+          <span id="btn-sound-label">ATIVAR SOM E INICIAR O VÍDEO</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+        </button>
 
         <!-- Unlock pending -->
         <div class="unlock-pending" id="unlock-pending">
           <div class="spinner"></div>
           <div class="font-bold mt-3" style="font-size:1rem">Assista o vídeo até o fim para liberar a ativação</div>
-          <div class="text-sm mt-1" style="color:rgba(13,27,42,.65)" id="unlock-timer">Liberação em 132s</div>
+          <div class="text-sm mt-1" style="color:rgba(13,27,42,.65)" id="unlock-timer">Liberação em 2m 42s</div>
         </div>
 
         <!-- Activation form -->
