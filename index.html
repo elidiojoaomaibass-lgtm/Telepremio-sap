@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tele Prêmio — Ganhe um Toyota Ractis + 25.000 MT</title>
   <meta name="description" content="Participe do sorteio Tele Prêmio e concorra a uma viatura Toyota Ractis e 25.000 MT adicionais." />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
 </head>
 <body>
 
@@ -360,69 +360,12 @@
           <div class="text-sm mt-1" style="color:rgba(13,27,42,.65)" id="unlock-timer">Liberação em 2m 42s</div>
         </div>
 
-        <!-- Activation form -->
-        <div class="card hidden" id="activation-form">
-          <div class="text-center">
-            <div style="height:56px;width:56px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin:0 auto">
-              <svg width="28" height="28" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>
-            </div>
-            <h2 style="font-size:1.125rem;font-weight:800;margin-top:.75rem">Confirme os seus dados</h2>
-            <p class="text-sm mt-1" style="color:rgba(13,27,42,.7)">Para receber o Toyota Ractis e os 25.000 MT adicionais</p>
-          </div>
-          <div class="space-y-4 mt-5">
-            <div>
-              <label class="field-label">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                Nome completo
-              </label>
-              <input class="input" id="vsl-nome" type="text" placeholder="Seu nome completo" oninput="onVslInput()" />
-            </div>
-            <div>
-              <label class="field-label">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
-                Método de recebimento
-              </label>
-              <div class="payment-grid">
-                <button class="payment-btn" id="btn-mpesa" onclick="selectMethod('mpesa')">
-                  <div class="payment-carrier">Vodacom</div>
-                  <div class="payment-name">M-Pesa</div>
-                </button>
-                <button class="payment-btn selected" id="btn-emola" onclick="selectMethod('emola')">
-                  <div class="payment-carrier">Movitel</div>
-                  <div class="payment-name">E-Mola</div>
-                </button>
-              </div>
-            </div>
-            <div>
-              <label class="field-label" id="vsl-method-label">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-                Número E-Mola
-              </label>
-              <div class="phone-input-wrap">
-                <span class="phone-prefix">+258</span>
-                <input id="vsl-phone" type="tel" placeholder="87 718 7305" oninput="onVslInput()" />
-              </div>
-            </div>
-            <button class="btn btn-primary" id="btn-confirmar-dados" disabled onclick="onConfirmarDados()">
-              CONFIRMAR DADOS
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Confirmed + WhatsApp -->
-        <div class="card hidden" id="confirmed-box">
-          <div class="text-center">
-            <svg width="40" height="40" fill="none" stroke="#1a7a4a" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <h2 style="font-size:1.125rem;font-weight:800;margin-top:.5rem">Dados confirmados</h2>
-            <ul class="confirmed-data" id="confirmed-list"></ul>
-            <a href="#" id="wa-link" target="_blank" class="wa-btn">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-              CONVERSE COM TELE PRÊMIO NO WHATSAPP
-            </a>
-            <p class="text-xs mt-3" style="color:rgba(13,27,42,.6)">Fale com a colaboradora Vitória Zacarias para concluir a ativação.</p>
-            <button class="btn-link mt-3" onclick="editarDados()">Corrigir dados</button>
-          </div>
+        <!-- Checkout button -->
+        <div class="hidden" id="confirmed-box">
+          <a href="https://darkpay.live/pay?produto=751f9a9b-35f1-41e2-b60b-6d65dc117e4f" id="wa-link" target="_blank" rel="noopener noreferrer" class="wa-btn" style="margin-top:0">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            Fazer Verificação
+          </a>
         </div>
 
         <div class="info-box">
@@ -499,6 +442,6 @@
   </div>
 </div>
 
-<script src="assets/js/js script.js"></script>
+<script src="assets/js/js script.js?v=3"></script>
 </body>
 </html>

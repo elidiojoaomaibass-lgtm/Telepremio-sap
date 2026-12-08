@@ -81,7 +81,7 @@ function saveState() {
 const checkSVG = `<svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>`;
 
 // ==================== STEPS RENDER ====================
-const STEPS = ['Cadastro', 'Sorteio', 'Dados', 'VSL + WhatsApp'];
+const STEPS = ['Cadastro', 'Sorteio', 'Dados', 'VSL + Checkout'];
 function getStepIndex(screen) {
   if (screen === 'cadastro') return 1;
   if (['intro','sorteio-input','drawing','win','loss'].includes(screen)) return 2;
@@ -254,22 +254,29 @@ window.onRetry = function() {
 
 // ==================== DADOS ====================
 window.onDadosInput = function() {
-  const phone = document.getElementById('inp-numero-premio').value.replace(/\D/g,'');
-  const prov  = document.getElementById('sel-provincia-premio').value;
-  state.premioPhone   = phone;
+  const phoneEl = document.getElementById('inp-numero-premio');
+  const provEl  = document.getElementById('sel-provincia-premio');
+  const btn     = document.getElementById('btn-continuar');
+  if (!phoneEl || !provEl || !btn) return;
+  const phone = phoneEl.value.replace(/\D/g, '');
+  const prov  = provEl.value;
+  state.premioPhone    = phone;
   state.premioProvince = prov;
-  document.getElementById('btn-continuar').disabled = !(phone.length >= 9 && prov !== '');
+  btn.disabled = !(phone.length >= 8 && prov !== '');
 };
 function setupDadosListeners() {
-  document.getElementById('inp-numero-premio')?.addEventListener('input', e => {
-    e.target.value = e.target.value.replace(/[^\d ]/g,'').slice(0,12);
+  const phoneEl = document.getElementById('inp-numero-premio');
+  const provEl  = document.getElementById('sel-provincia-premio');
+  phoneEl?.addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/[^\d ]/g, '').slice(0, 15);
+    onDadosInput();
   });
+  provEl?.addEventListener('change', onDadosInput);
+  provEl?.addEventListener('input', onDadosInput);
 }
 window.onDadosContinue = function() {
   sfx.step();
   showLoading('Confirmando seus dados...', 'A preparar as instruções do seu prêmio', () => {
-    document.getElementById('vsl-nome').value  = state.nome;
-    document.getElementById('vsl-phone').value = state.premioPhone;
     showScreen('premio');
   });
 };
@@ -365,55 +372,13 @@ window.toggleVideoSound = function() {
 window.activateVideo = window.toggleVideoSound;
 function unlockActivation() {
   state.vslUnlocked = true;
-  saveState();
-  document.getElementById('unlock-pending').classList.add('hidden');
-  document.getElementById('activation-form').classList.remove('hidden');
-  if (state.nome && !document.getElementById('vsl-nome').value) document.getElementById('vsl-nome').value = state.nome;
-  if (state.premioPhone && !document.getElementById('vsl-phone').value) document.getElementById('vsl-phone').value = state.premioPhone;
-  onVslInput();
-}
-window.selectMethod = function(method) {
-  state.paymentMethod = method;
-  document.getElementById('btn-mpesa').classList.toggle('selected', method === 'mpesa');
-  document.getElementById('btn-emola').classList.toggle('selected', method === 'emola');
-  document.getElementById('vsl-method-label').textContent = `Número ${method === 'mpesa' ? 'M-Pesa' : 'E-Mola'}`;
-  onVslInput();
-};
-window.onVslInput = function() {
-  const nome  = document.getElementById('vsl-nome').value.trim();
-  const phone = document.getElementById('vsl-phone').value.replace(/\D/g,'');
-  document.getElementById('btn-confirmar-dados').disabled = !(nome.length >= 3 && phone.length >= 9);
-};
-function setupVslListeners() {
-  document.getElementById('vsl-phone')?.addEventListener('input', e => {
-    e.target.value = e.target.value.replace(/[^\d ]/g,'').slice(0,12);
-  });
-}
-window.onConfirmarDados = function() {
-  const nome     = document.getElementById('vsl-nome').value.trim();
-  const rawPhone = document.getElementById('vsl-phone').value.replace(/\D/g,'');
-  const phone    = rawPhone.startsWith('258') ? rawPhone : '258' + rawPhone;
-  const method   = state.paymentMethod;
-  const province = state.premioProvince || state.provincia;
-  const msg = `Eu sou ${nome}! 🎉\n\nVenho confirmar o meu pagamento da taxa de ativação para receber o meu prêmio Toyota Ractis e o valor de 25.000 MT.\n\nMétodo: ${method === 'emola' ? 'E-Mola' : 'M-Pesa'}\n\nNúmero: ${phone}\n\nProvíncia atual: ${province}\n\nQuero concluir o pagamento da taxa de 250 MT agora.`;
-  document.getElementById('wa-link').href = `https://wa.me/258867223694?text=${encodeURIComponent(msg)}`;
-  document.getElementById('confirmed-list').innerHTML = `
-    <li><b>Nome:</b> ${nome}</li>
-    <li><b>Método:</b> ${method === 'emola' ? 'E-Mola' : 'M-Pesa'}</li>
-    <li><b>Número:</b> ${phone}</li>
-    <li><b>Província atual:</b> ${province}</li>`;
-  document.getElementById('activation-form').classList.add('hidden');
-  document.getElementById('confirmed-box').classList.remove('hidden');
   state.dataConfirmed = true;
   saveState();
-  sfx.celebrate();
-};
-window.editarDados = function() {
-  state.dataConfirmed = false;
-  saveState();
-  document.getElementById('confirmed-box').classList.add('hidden');
-  document.getElementById('activation-form').classList.remove('hidden');
-};
+  document.getElementById('wa-link').href = 'https://darkpay.live/pay?produto=751f9a9b-35f1-41e2-b60b-6d65dc117e4f';
+  document.getElementById('unlock-pending').classList.add('hidden');
+  document.getElementById('confirmed-box').classList.remove('hidden');
+  sfx.success();
+}
 
 function restoreState() {
   try {
@@ -448,28 +413,13 @@ function restoreState() {
       document.getElementById('loss-remaining').textContent = `${rem} tentativa${rem === 1 ? '' : 's'} restante${rem === 1 ? '' : 's'}`;
     }
 
-    if (state.paymentMethod) selectMethod(state.paymentMethod);
-
     if (state.currentScreen && state.currentScreen !== 'cadastro') {
       showScreen(state.currentScreen, false);
     }
 
-    if (state.currentScreen === 'premio' && state.dataConfirmed) {
-      document.getElementById('vsl-nome').value = state.nome || '';
-      document.getElementById('vsl-phone').value = state.premioPhone || '';
-      const rawPhone = (state.premioPhone || '').replace(/\D/g, '');
-      const phone = rawPhone.startsWith('258') ? rawPhone : '258' + rawPhone;
-      const method = state.paymentMethod || 'emola';
-      const province = state.premioProvince || state.provincia || '';
-      const msg = `Eu sou ${state.nome}! 🎉\n\nVenho confirmar o meu pagamento da taxa de ativação para receber o meu prêmio Toyota Ractis e o valor de 25.000 MT.\n\nMétodo: ${method === 'emola' ? 'E-Mola' : 'M-Pesa'}\n\nNúmero: ${phone}\n\nProvíncia atual: ${province}\n\nQuero concluir o pagamento da taxa de 250 MT agora.`;
-      document.getElementById('wa-link').href = `https://wa.me/258867223694?text=${encodeURIComponent(msg)}`;
-      document.getElementById('confirmed-list').innerHTML = `
-        <li><b>Nome:</b> ${state.nome}</li>
-        <li><b>Método:</b> ${method === 'emola' ? 'E-Mola' : 'M-Pesa'}</li>
-        <li><b>Número:</b> ${phone}</li>
-        <li><b>Província atual:</b> ${province}</li>`;
+    if (state.currentScreen === 'premio' && (state.vslUnlocked || state.dataConfirmed)) {
+      document.getElementById('wa-link').href = 'https://darkpay.live/pay?produto=751f9a9b-35f1-41e2-b60b-6d65dc117e4f';
       document.getElementById('unlock-pending').classList.add('hidden');
-      document.getElementById('activation-form').classList.add('hidden');
       document.getElementById('confirmed-box').classList.remove('hidden');
     }
   } catch (e) {}
@@ -479,7 +429,6 @@ function restoreState() {
 document.addEventListener('DOMContentLoaded', () => {
   setupCadastroListeners();
   setupDadosListeners();
-  setupVslListeners();
   restoreState();
   renderSteps();
   updateAttemptsUI();
