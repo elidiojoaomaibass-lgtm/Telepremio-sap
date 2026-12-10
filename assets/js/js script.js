@@ -43,6 +43,15 @@ const sfx = {
   }
 };
 
+// ==================== META PIXEL HELPER ====================
+function trackPixel(event, params) {
+  try {
+    if (typeof window.fbq === 'function') {
+      params ? window.fbq('track', event, params) : window.fbq('track', event);
+    }
+  } catch (e) {}
+}
+
 // ==================== STATE & PERSISTENCE ====================
 const STORAGE_KEY = 'telepremio_state_v2';
 const state = {
@@ -182,6 +191,7 @@ window.onCadastroSubmit = function() {
   state.idade    = document.getElementById('inp-idade').value;
   state.provincia = document.getElementById('sel-provincia').value;
   sfx.step();
+  trackPixel('CompleteRegistration', { content_name: 'Cadastro Tele Prêmio' });
   showLoading('Confirmando cadastro...', 'Estamos a preparar o seu sorteio', () => showScreen('intro'));
 };
 
@@ -276,6 +286,7 @@ function setupDadosListeners() {
 }
 window.onDadosContinue = function() {
   sfx.step();
+  trackPixel('Lead', { content_name: 'Dados de recebimento do prêmio' });
   showLoading('Confirmando seus dados...', 'A preparar as instruções do seu prêmio', () => {
     showScreen('premio');
   });
@@ -429,6 +440,9 @@ function restoreState() {
 document.addEventListener('DOMContentLoaded', () => {
   setupCadastroListeners();
   setupDadosListeners();
+  document.getElementById('wa-link')?.addEventListener('click', () => {
+    trackPixel('InitiateCheckout', { content_name: 'Verificação Checkout', value: 250, currency: 'MZN' });
+  });
   restoreState();
   renderSteps();
   updateAttemptsUI();
